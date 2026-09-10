@@ -1,0 +1,53 @@
+package com.rugved.MovieBookingApplication.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.rugved.MovieBookingApplication.DTO.TheatreDTO;
+import com.rugved.MovieBookingApplication.Entity.Theatre;
+import com.rugved.MovieBookingApplication.Repository.TheatreRepository;
+
+public class TheatreService {
+	
+	@Autowired
+	private TheatreRepository theatreRepository;
+	
+	public Theatre addTheatre(TheatreDTO theatreDTO) {
+		Theatre theatre = new Theatre();
+		
+		theatre.setTheatreName(theatreDTO.getTheatreName());
+		theatre.setTheatreLocation(theatreDTO.getTheatreLocation());
+		theatre.setTheatreCapacity(theatreDTO.getTheatreCapacity());
+		theatre.setTheatreScreenType(theatreDTO.getTheatreLocation());
+		
+		return theatreRepository.save(theatre);
+	}
+	
+	public List<Theatre> getTheatreByLocation(String location){
+		
+		Optional<List<Theatre>>listOfTheatreBox = theatreRepository.findByLocation(location);
+		
+		if(listOfTheatreBox.isPresent()) {
+			return listOfTheatreBox.get();
+		}
+		else throw new RuntimeException("No theatres found for the location entered "+location);
+	}
+	
+	public Theatre updateTheatre(Long id, TheatreDTO theatreDTO) {
+		Theatre theatre = theatreRepository.findById(id)
+				.orElseThrow(()-> new RuntimeException("No theatre found for the id "+id));
+		
+		theatre.setTheatreName(theatreDTO.getTheatreName());
+		theatre.setTheatreLocation(theatreDTO.getTheatreLocation());
+		theatre.setTheatreCapacity(theatreDTO.getTheatreCapacity());
+		theatre.setTheatreScreenType(theatreDTO.getTheatreLocation());
+		
+		return theatreRepository.save(theatre);
+	}
+	
+	public void deleteTheatre(Long id) {
+		theatreRepository.deleteById(id);
+	}
+}
