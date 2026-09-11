@@ -4,11 +4,13 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.rugved.MovieBookingApplication.DTO.TheatreDTO;
 import com.rugved.MovieBookingApplication.Entity.Theatre;
 import com.rugved.MovieBookingApplication.Repository.TheatreRepository;
 
+@Service
 public class TheatreService {
 	
 	@Autowired
@@ -27,7 +29,7 @@ public class TheatreService {
 	
 	public List<Theatre> getTheatreByLocation(String location){
 		
-		Optional<List<Theatre>>listOfTheatreBox = theatreRepository.findByLocation(location);
+		Optional<List<Theatre>>listOfTheatreBox = theatreRepository.findByTheatreLocation(location);
 		
 		if(listOfTheatreBox.isPresent()) {
 			return listOfTheatreBox.get();

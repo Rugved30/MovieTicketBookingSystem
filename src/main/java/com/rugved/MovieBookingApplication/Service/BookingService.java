@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.rugved.MovieBookingApplication.DTO.BookingDTO;
 import com.rugved.MovieBookingApplication.Entity.Booking;
@@ -16,6 +17,7 @@ import com.rugved.MovieBookingApplication.Repository.BookingRepository;
 import com.rugved.MovieBookingApplication.Repository.ShowRepository;
 import com.rugved.MovieBookingApplication.Repository.UserRepository;
 
+@Service
 public class BookingService {
 	
 	@Autowired
